@@ -1,0 +1,99 @@
+$ python3 -m budget_app --data-dir <demo-data> category list
+데이터 없음
+[exit=0]
+
+$ python3 -m budget_app --data-dir <demo-data> category add --name food
+[저장 완료] category=food
+[exit=0]
+
+$ python3 -m budget_app --data-dir <demo-data> category add --name salary
+[저장 완료] category=salary
+[exit=0]
+
+$ python3 -m budget_app --data-dir <demo-data> add
+입력: 2024-01-05 / income / salary / 100000 / 월급 / pay
+날짜(YYYY-MM-DD): 타입(income/expense): 카테고리: 금액(양수 정수): 메모(선택): 태그(쉼표 구분, 선택): [저장 완료] id=TX-1798467272401495000-a0e108df
+[exit=0]
+
+$ python3 -m budget_app --data-dir <demo-data> add
+입력: 2024-01-20 / expense / food / 20000 / 점심 / meal
+날짜(YYYY-MM-DD): 타입(income/expense): 카테고리: 금액(양수 정수): 메모(선택): 태그(쉼표 구분, 선택): [저장 완료] id=TX-1798467272466847000-871c3b9c
+[exit=0]
+
+$ python3 -m budget_app --data-dir <demo-data> list --limit 2
+TX-1798467272466847000-871c3b9c | 2024-01-20 | expense | food | 20000 | 점심 | meal
+TX-1798467272401495000-a0e108df | 2024-01-05 | income | salary | 100000 | 월급 | pay
+[exit=0]
+
+$ python3 -m budget_app --data-dir <demo-data> search --category food --tag meal
+TX-1798467272466847000-871c3b9c | 2024-01-20 | expense | food | 20000 | 점심 | meal
+[exit=0]
+
+$ python3 -m budget_app --data-dir <demo-data> budget set --month 2024-01 --amount 15000
+[저장 완료] 2024-01 예산 15000원
+[exit=0]
+
+$ python3 -m budget_app --data-dir <demo-data> summary --month 2024-01 --top 2
+총 수입: 100000원
+총 지출: 20000원
+잔액: 80000원
+예산: 15000원 (사용률 133.3%)
+[경고] 예산 초과
+카테고리별 지출 TOP 2
+1) food 20000원
+[exit=0]
+
+$ python3 -m budget_app --data-dir <demo-data> category remove --name food
+[오류] 사용 중인 카테고리는 삭제할 수 없습니다: food
+[힌트] 거래의 카테고리를 수정하거나 삭제한 뒤 다시 시도하세요.
+[exit=1]
+
+$ python3 -m budget_app --data-dir <demo-data> update --id TX-1798467272466847000-871c3b9c --amount 12000
+[수정 완료] id=TX-1798467272466847000-871c3b9c
+[exit=0]
+
+$ python3 -m budget_app --data-dir <demo-data> summary --month 2024-01
+총 수입: 100000원
+총 지출: 12000원
+잔액: 88000원
+예산: 15000원 (사용률 80.0%)
+카테고리별 지출 TOP 3
+1) food 12000원
+[exit=0]
+
+$ python3 -m budget_app --data-dir <demo-data> export --out /Users/jiyeon/Desktop/codyssey_AItool/B2-1/docs/evidence-ngknv76p/export.csv --month 2024-01
+[완료] /Users/jiyeon/Desktop/codyssey_AItool/B2-1/docs/evidence-ngknv76p/export.csv (2 records)
+[exit=0]
+
+$ python3 -m budget_app --data-dir <demo-data> category add --name food
+[저장 완료] category=food
+[exit=0]
+
+$ python3 -m budget_app --data-dir <demo-data> category add --name salary
+[저장 완료] category=salary
+[exit=0]
+
+$ python3 -m budget_app --data-dir <demo-data> import --from /Users/jiyeon/Desktop/codyssey_AItool/B2-1/docs/evidence-ngknv76p/export.csv
+[완료] imported=2, skipped=0
+[exit=0]
+
+$ python3 -m budget_app --data-dir <demo-data> list
+TX-1798467273205060000-e35460e6 | 2024-01-20 | expense | food | 12000 | 점심 | meal
+TX-1798467273205281000-0787653b | 2024-01-05 | income | salary | 100000 | 월급 | pay
+[exit=0]
+
+$ python3 -m budget_app --data-dir <demo-data> import --from /Users/jiyeon/Desktop/codyssey_AItool/B2-1/docs/evidence-ngknv76p/bad.csv
+[오류] CSV 3행: 금액은 양수 정수여야 합니다.
+[힌트] 금액에 1 이상의 정수를 입력하세요.
+[exit=1]
+
+$ python3 -m budget_app --data-dir <demo-data> delete --id TX-1798467272466847000-871c3b9c
+[삭제 완료] id=TX-1798467272466847000-871c3b9c
+[exit=0]
+
+$ python3 -m budget_app --data-dir <demo-data> delete --id TX-1798467272466847000-871c3b9c
+[오류] 해당 id의 거래가 없습니다.
+[힌트] list 또는 search에서 id를 확인하세요.
+[exit=1]
+
+검증: 잘못된 CSV 가져오기 전후 transactions.jsonl 바이트가 동일함

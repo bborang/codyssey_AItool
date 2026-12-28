@@ -1,0 +1,10 @@
+test_corrupt_jsonl_reports_error (test_app.BudgetAppTests.test_corrupt_jsonl_reports_error) ... ok
+test_csv_roundtrip_and_bad_row_rollback (test_app.BudgetAppTests.test_csv_roundtrip_and_bad_row_rollback) ... ok
+test_errors_help_and_unchanged_file (test_app.BudgetAppTests.test_errors_help_and_unchanged_file) ... ok
+test_large_sort_uses_generator_and_keeps_order (test_app.BudgetAppTests.test_large_sort_uses_generator_and_keeps_order) ... ok
+test_workflow_and_persistence (test_app.BudgetAppTests.test_workflow_and_persistence) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.512s
+
+OK

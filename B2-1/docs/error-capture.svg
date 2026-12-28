@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1246" height="386" viewBox="0 0 1246 386">
+<rect width="1246" height="386" fill="#15202b" rx="12"/>
+<text x="20" y="35" fill="#e9f1f5" font-family="Menlo,monospace" font-size="14" xml:space="preserve">실제 CLI 실행 출력: 잘못된 CSV와 오류 종료 코드</text>
+<text x="20" y="57" fill="#e9f1f5" font-family="Menlo,monospace" font-size="14" xml:space="preserve"></text>
+<text x="20" y="79" fill="#83d0ff" font-family="Menlo,monospace" font-size="14" xml:space="preserve">$ python3 -m budget_app --data-dir &lt;demo-data&gt; import --from /Users/jiyeon/Desktop/codyssey_AItool/B2-1/docs/evidence-ngknv76p/bad.csv</text>
+<text x="20" y="101" fill="#e9f1f5" font-family="Menlo,monospace" font-size="14" xml:space="preserve">[오류] CSV 3행: 금액은 양수 정수여야 합니다.</text>
+<text x="20" y="123" fill="#e9f1f5" font-family="Menlo,monospace" font-size="14" xml:space="preserve">[힌트] 금액에 1 이상의 정수를 입력하세요.</text>
+<text x="20" y="145" fill="#e9f1f5" font-family="Menlo,monospace" font-size="14" xml:space="preserve">[exit=1]</text>
+<text x="20" y="167" fill="#e9f1f5" font-family="Menlo,monospace" font-size="14" xml:space="preserve"></text>
+<text x="20" y="189" fill="#83d0ff" font-family="Menlo,monospace" font-size="14" xml:space="preserve">$ python3 -m budget_app --data-dir &lt;demo-data&gt; delete --id TX-1798467272466847000-871c3b9c</text>
+<text x="20" y="211" fill="#e9f1f5" font-family="Menlo,monospace" font-size="14" xml:space="preserve">[삭제 완료] id=TX-1798467272466847000-871c3b9c</text>
+<text x="20" y="233" fill="#e9f1f5" font-family="Menlo,monospace" font-size="14" xml:space="preserve">[exit=0]</text>
+<text x="20" y="255" fill="#e9f1f5" font-family="Menlo,monospace" font-size="14" xml:space="preserve"></text>
+<text x="20" y="277" fill="#83d0ff" font-family="Menlo,monospace" font-size="14" xml:space="preserve">$ python3 -m budget_app --data-dir &lt;demo-data&gt; delete --id TX-1798467272466847000-871c3b9c</text>
+<text x="20" y="299" fill="#e9f1f5" font-family="Menlo,monospace" font-size="14" xml:space="preserve">[오류] 해당 id의 거래가 없습니다.</text>
+<text x="20" y="321" fill="#e9f1f5" font-family="Menlo,monospace" font-size="14" xml:space="preserve">[힌트] list 또는 search에서 id를 확인하세요.</text>
+<text x="20" y="343" fill="#e9f1f5" font-family="Menlo,monospace" font-size="14" xml:space="preserve">[exit=1]</text>
+<text x="20" y="365" fill="#e9f1f5" font-family="Menlo,monospace" font-size="14" xml:space="preserve"></text>
+</svg>
